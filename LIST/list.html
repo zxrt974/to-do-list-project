@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <link rel="stylesheet" href="liststyle.css">
+   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+   <title>list to do</title>
+
+   
+</head>
+<body id="body">
+   
+   <div class="box_container_position">
+      <div class="box_container" id="box">
+         
+         <!-------- date box --------->
+
+         <div class="date_box" id="date_box">
+            <div class="date_box_date" id="date"></div>
+         </div>
+
+         <!--------------------------->
+
+
+
+         <!------- input saction ----->
+         
+         <div class="input_position">
+            <input id="input" class="input_style" placeholder="enter your task">
+         </div>
+
+         <div class="send_button_position">
+            <button id="send" class="send_button_style" type="submit" id="send_button" onclick="add_task()">
+               <span class="shadow"></span>
+               <span class="edge"></span>
+               <span class="front">add task</span>
+            </button>
+         </div>
+
+         <!--------------------------->
+         
+
+
+         <!------- progress  --------->
+           
+            <div class="progress_position">
+               <h>progress:</h>
+            </div>
+
+           
+
+            <div class="progress_numbers">
+               <h>0/3</h>
+            </div>
+
+         <!--------------------------->
+      
+            
+         <!-------- tasks line ------->
+
+         <div class="lines_display">
+            <div class="line_style" id="line1">
+               <input type="checkbox" class="ensure_button">
+               <button class="clear_button" id="x1">x</button>
+               <p class="task_output"></p>
+            </div>
+
+            <div class="line_style" id="line2">
+               <input type="checkbox" class="ensure_button">
+               <button class="clear_button">x</button>
+               <p class="task_output"></p>
+            </div>
+
+            <div class="line_style" id="line3">
+               <input type="checkbox" class="ensure_button">
+               <button class="clear_button">x</button>
+               <p class="task_output"></p>
+            </div>
+         </div>
+
+         <!--------------------------->
+
+         <!--- night and light mode --->
+
+         <div class="mode_button_position">
+            <button class="night_mode_button" id="night_button">
+               <span class="shadow"></span>
+               <span class="edge"></span>
+               <span class="front">🌙</span>
+            </button>
+            
+            <button class="light_mode_button" id="light_button">
+               <span class="shadow"></span>
+               <span class="edge"></span>
+               <span class="front">☀️</span>
+            </button>
+         </div>
+
+         <!---------------------------->
+
+      </div>
+   </div>
+   
+   <script src="list_script.js"></script>
+   <script>show_date();</script>
+
+   <script>
+      document.addEventListener("DOMContentLoaded" , () => {
+      
+      const night = document.getElementById('night_button');
+      const light = document.getElementById('light_button');
+      const box = document.getElementById('box');
+      const body = document.getElementById('body');
+      const Dbox = document.getElementById('date_box');
+      const date = document.getElementById('date');
+      const l1 = document.getElementById('line1');
+      const l2 = document.getElementById('line2');
+      const l3 = document.getElementById('line3');
+      const Atask = document.getElementById('send');
+      const input = document.getElementById('input');
+      const x = document.getElementsByClassName('clear_button');
+      const Ebytton = document.getElementsByClassName('ensure_button');
+
+      let bg = window.getComputedStyle(body).backgroundImage;
+
+      if(bg.includes("pink.jpg")){
+         light.style.display = 'none';
+         night.display='inline-block';
+
+      }
+      else{
+         night.style.display = 'none';
+         light.display='inline-block';
+      }
+
+
+      function night_mode(item){
+         item.classList.add('night_mode');
+         item.classList.remove('light_mode')
+         night.style.display = 'none';
+         light.style.display = 'inline-block';
+      }
+      function light_mode(item){
+         item.classList.add('light_mode');
+         item.classList.remove('night_mode');
+         light.style.display = 'none';
+         night.style.display = 'inline-block';
+      }
+
+      /*night mode*/
+      night.addEventListener("click" , () => night_mode(body));
+      night.addEventListener("click" , () => night_mode(box));
+      night.addEventListener("click" , () => night_mode(Dbox));
+      night.addEventListener("click" , () => night_mode(input));
+      night.addEventListener("click" , () => night_mode(l1));
+      night.addEventListener("click" , () => night_mode(l2));
+      night.addEventListener("click" , () => night_mode(l3));
+      /************/
+
+      /*light mode*/
+      light.addEventListener("click" , () => light_mode(body));
+      light.addEventListener("click" , () => light_mode(box));
+      light.addEventListener("click" , () => light_mode(Dbox));
+      light.addEventListener("click" , () => light_mode(input));
+      light.addEventListener("click" , () => light_mode(l1));
+      light.addEventListener("click" , () => light_mode(l2));
+      light.addEventListener("click" , () => light_mode(l3));
+      /***********/
+})
+   </script>
+
+</body>
+</html>
